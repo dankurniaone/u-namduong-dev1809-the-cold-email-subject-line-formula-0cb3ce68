@@ -6,7 +6,7 @@
 
 Bounty: https://make.fun/bounty/u-namduong-dev1809-the-cold-email-subject-line-formula-0cb3ce68
 
-One fill-in subject-line formula plus one filled example. The sender has already made a short artifact for the recipient, and the line names one specific leak it shows. The work is done, the time cost is stated, and the leak is about the recipient's own business, so a busy stranger has a reason to open. Refill the four slots for another company, artifact, or offer.
+One fill-in subject-line formula plus one filled example. The line names a rival's recent move, with numbers, and asks whether the recipient wants to match it by a set day. Five slots: name, rival, move, company, day. Refill them for another recipient or offer.
 
 Run it:
 

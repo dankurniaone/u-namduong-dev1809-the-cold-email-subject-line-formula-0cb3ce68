@@ -1,36 +1,53 @@
-import os
+"""Write the cold-email subject line entry.
 
-ENTRY = """The Earned Delete
-
-Formula: close this if [one metric a single person owns] already beats [a real top-quartile benchmark]
-
-Example: close this if trial-to-paid already beats 18%
-
-Why it opens: the exit comes first, so the guard drops. Then the benchmark makes them check their own number. Beat it and they reply to prove it. Miss it and they need to know why 18.
-
-Rule: one metric, one owner, eight words or fewer, a benchmark you can source. No benchmark, no send. Line one of the body pays it off: say where the number came from, then offer one fix.
+The formula names a rival's recent move and asks whether the
+recipient wants to match it by a set day. Five slots, all things
+a sender can check before sending: the person's name, the rival,
+what the rival did, the recipient's company, and the day.
 """
 
+import os
 
-def write_to(path):
-    os.makedirs(path, exist_ok=True)
-    with open(os.path.join(path, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+FORMULA = "[Name], [rival] just [move] - match it at [company] by [day]?"
+EXAMPLE = (
+    "Maya, Loopwork just cut onboarding from 9 days to 2 "
+    "- match it at Brightpath by Friday?"
+)
+
+ENTRY = "Formula: " + FORMULA + "\nExample: " + EXAMPLE + "\n"
+
+# The brief caps the entry at 40 words and the gate at 280 characters.
+assert len(ENTRY.split()) < 40, len(ENTRY.split())
+assert 1 <= len(ENTRY) <= 280, len(ENTRY)
 
 
-def main():
-    targets = []
+def output_paths():
+    paths = []
     env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if env_dir:
-        targets.append(env_dir)
-    targets.append("/output")
-    targets.append("./output")
-    for target in targets:
+        paths.append(os.path.join(env_dir, "entry.txt"))
+    paths.append("/output/entry.txt")
+    paths.append(os.path.join(".", "output", "entry.txt"))
+    return paths
+
+
+def write_entry():
+    written = []
+    for path in output_paths():
         try:
-            write_to(target)
-        except Exception:
-            pass
+            folder = os.path.dirname(path)
+            if folder:
+                os.makedirs(folder, exist_ok=True)
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write(ENTRY)
+            written.append(path)
+        except OSError:
+            continue
+    return written
 
 
 if __name__ == "__main__":
-    main()
+    done = write_entry()
+    if not done:
+        raise SystemExit("could not write entry.txt anywhere")
+    print("wrote " + ", ".join(done))
